@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "main": {
+      "type": "product",
+      "settings": {}
+    },
+    "extra": {
+      "type": "product-extra-info",
+      "settings": {
+        "show_badges": true,
+        "show_details": true,
+        "details_heading": "What to know",
+        "custom_note": "Free returns within 7 days."
+      }
+    }
+  },
+  "order": ["main", "extra"]
+}

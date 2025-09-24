@@ -1,0 +1,7 @@
+{%- comment -%} Render with: {% render 'price', product: product %} {%- endcomment -%}
+<span class="price">
+  <span class="current">{{ product.price | money }}</span>
+  {% if product.compare_at_price_max > product.price %}
+    <s class="compare">{{ product.compare_at_price_max | money }}</s>
+  {% endif %}
+</span>

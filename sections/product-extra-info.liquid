@@ -1,0 +1,78 @@
+{% comment %}
+  sections/product-extra-info.liquid
+  Drop this on product pages. Safe with or without metafields.
+{% endcomment %}
+
+<section class="product-extra-info" data-section-id="{{ section.id }}">
+  {% if section.settings.show_badges %}
+    <ul class="badges" role="list">
+      {% if product.available %}
+        <li class="badge">In stock</li>
+      {% else %}
+        <li class="badge">Out of stock</li>
+      {% endif %}
+      {% if product.compare_at_price_max > product.price %}
+        <li class="badge">On sale</li>
+      {% endif %}
+      {% if product.vendor != blank %}
+        <li class="badge">{{ product.vendor }}</li>
+      {% endif %}
+    </ul>
+  {% endif %}
+
+  {% if section.settings.show_details %}
+    <details class="details">
+      <summary>{{ section.settings.details_heading }}</summary>
+      <div class="details-content">
+        {% if product.metafields.info.material %}
+          <p><strong>Material:</strong> {{ product.metafields.info.material }}</p>
+        {% endif %}
+        {% if product.metafields.info.shipping_time %}
+          <p><strong>Ships in:</strong> {{ product.metafields.info.shipping_time }}</p>
+        {% endif %}
+        {% if section.settings.custom_note != blank %}
+          <p>{{ section.settings.custom_note }}</p>
+        {% endif %}
+      </div>
+    </details>
+  {% endif %}
+</section>
+
+<style>
+  .product-extra-info {
+    margin-block: 1.5rem;
+  }
+  .badges {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0;
+    margin: 0 0 1rem;
+    list-style: none;
+  }
+  .badge {
+    font-size: 0.8rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 0.5rem;
+  }
+  .details summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .details-content {
+    margin-top: 0.5rem;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Product extra info",
+  "settings": [
+    { "type": "checkbox", "id": "show_badges", "label": "Show badges", "default": true },
+    { "type": "checkbox", "id": "show_details", "label": "Show details panel", "default": true },
+    { "type": "text", "id": "details_heading", "label": "Details heading", "default": "Details" },
+    { "type": "textarea", "id": "custom_note", "label": "Custom note (optional)" }
+  ],
+  "presets": [{ "name": "Product extra info" }]
+}
+{% endschema %}
